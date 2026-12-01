@@ -1,6 +1,66 @@
 {
-  "syncedAt": "2026-11-29T20:20:10.338Z",
+  "syncedAt": "2026-12-01T01:43:25.803Z",
   "entries": [
+    {
+      "id": "gh-twitch-c95cdf4",
+      "title": "Shoutout: portada de categoría del clip en el overlay",
+      "description": "Resuelve nombre y box art vía Helix Get Games (prioridad game_id del clip) y los envía al OBS para que se vea la carátula.",
+      "tag": "Infra",
+      "api": "Twitch",
+      "date": "2026-11-30T21:51:16.000Z",
+      "dateString": "30 Noviembre 2026",
+      "commitSha": "c95cdf4"
+    },
+    {
+      "id": "gh-twitch-7f2ab44",
+      "title": "Shoutout: clip en OBS, layout como la vista previa y badge Conectado",
+      "description": "Permite MP4 de CloudFront en CSP, alinea el frame/HUD del overlay con el panel y corrige el estado Conectando… que nunca usaba la cookie de sesión.",
+      "tag": "Infra",
+      "api": "Twitch",
+      "date": "2026-11-30T21:36:15.000Z",
+      "dateString": "30 Noviembre 2026",
+      "commitSha": "7f2ab44"
+    },
+    {
+      "id": "gh-twitch-cb90920",
+      "title": "Refactor UI overlays, bits roulette, shoutout, dashboard y tools.",
+      "description": "",
+      "tag": "Infra",
+      "api": "Twitch",
+      "date": "2026-11-30T20:57:09.000Z",
+      "dateString": "30 Noviembre 2026",
+      "commitSha": "cb90920"
+    },
+    {
+      "id": "gh-twitch-bb98efa",
+      "title": "Cerrar hallazgos de seguridad: russian, delete-account y Realtime.",
+      "description": "Ruleta rusa exige channel=cuenta autenticada; revocacion de API key solo tras deleteUser exitoso (TTL 30d); filtro Realtime atado a session.userId; scripts owner-only de verificacion JWT/RLS.",
+      "tag": "Infra",
+      "api": "Twitch",
+      "date": "2026-11-30T20:56:02.000Z",
+      "dateString": "30 Noviembre 2026",
+      "commitSha": "bb98efa"
+    },
+    {
+      "id": "gh-twitch-c664212",
+      "title": "Paneles de overlay tipo shoutout; el sheet solo copia la URL",
+      "description": "La apariencia (color, tamano y opciones de bits) se configura en el panel de cada herramienta. Overlay queda para guia OBS/Streamlabs y copiar la fuente.",
+      "tag": "Infra",
+      "api": "Twitch",
+      "date": "2026-11-30T16:06:13.000Z",
+      "dateString": "30 Noviembre 2026",
+      "commitSha": "c664212"
+    },
+    {
+      "id": "gh-twitch-988f942",
+      "title": "Posicionar elementos del shoutout arrastrando en la vista previa",
+      "description": "Sustituye las rejillas 3x3 por offsets libres con snap a bordes/centro; migra posiciones antiguas automaticamente.",
+      "tag": "Infra",
+      "api": "Twitch",
+      "date": "2026-11-29T23:27:41.000Z",
+      "dateString": "29 Noviembre 2026",
+      "commitSha": "988f942"
+    },
     {
       "id": "gh-twitch-66450d8",
       "title": "Exigir aceptación de políticas antes de conectar con Twitch.",
@@ -1526,6 +1586,6 @@
   "syncHealth": {
     "consecutiveNoPublish": 0,
     "lastFetched": 14,
-    "lastPublished": 6
+    "lastPublished": 7
   }
 }
