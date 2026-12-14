@@ -1,4 +1,4 @@
-export type UpdateApi = "Twitch" | "Valorant" | "Códigos QR" | "General";
+export type UpdateApi = "Twitch" | "Valorant" | "General";
 
 export interface UpdateEntryRaw {
   id: string;

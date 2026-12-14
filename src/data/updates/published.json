@@ -972,16 +972,6 @@
       "commitSha": "bd9c84c"
     },
     {
-      "id": "gh-qr-f7ac8ac",
-      "title": "Añadir exportación en SVG del código QR",
-      "description": "",
-      "tag": "Feature",
-      "api": "Códigos QR",
-      "date": "2026-08-15T06:21:41.000Z",
-      "dateString": "15 Agosto 2026",
-      "commitSha": "f7ac8ac"
-    },
-    {
       "id": "gh-twitch-4fabb4a",
       "title": "Analytics del panel más claros y landing sin flash del CTA",
       "description": "Gráfico de tráfico a ancho completo, listas Nightbot, estados vacíos, Geist self-hosted y CTA Empezar/Panel estable antes del paint.",
@@ -1130,36 +1120,6 @@
       "date": "2026-08-08T03:00:49.000Z",
       "dateString": "8 Agosto 2026",
       "commitSha": "c5aaac7"
-    },
-    {
-      "id": "gh-qr-06b7536",
-      "title": "Optimizar memoria y accesibilidad del generador QR",
-      "description": "",
-      "tag": "Optimización",
-      "api": "Códigos QR",
-      "date": "2026-07-31T02:04:09.000Z",
-      "dateString": "31 Julio 2026",
-      "commitSha": "06b7536"
-    },
-    {
-      "id": "gh-qr-818966f",
-      "title": "Rediseñar formulario izquierdo en tarjeta unificada con personalización colapsable",
-      "description": "- SidebarForm: las dos tarjetas separadas ahora son una sola con secciones - Personalización oculta bajo un acordeón para no abrumar al usuario - Botón de descarga movido de vuelta al panel derecho debajo del QR - QRPreview: el canvas ocupa todo el ancho del panel en la parte superior - Diseño más limpio y organizado visualmente",
-      "tag": "Feature",
-      "api": "Códigos QR",
-      "date": "2026-07-31T00:44:10.000Z",
-      "dateString": "31 Julio 2026",
-      "commitSha": "818966f"
-    },
-    {
-      "id": "gh-qr-a9f09e8",
-      "title": "Añadir preview en vivo y optimizar generador QR",
-      "description": "- Implementado hook useQRPreview para renderizar el QR en tiempo real en el cliente sin consumir el servidor - Separada la lógica de preview (cliente) y descarga en alta resolución (servidor/rate limit) - Añadidos contadores de caracteres y vista previa de logo en el formulario - Solucionado problema de concurrencia en Redis (pipeline atómico INCR+TTL) para evitar rate limits huérfanos - Añadidos ",
-      "tag": "Feature",
-      "api": "Códigos QR",
-      "date": "2026-07-31T00:22:51.000Z",
-      "dateString": "31 Julio 2026",
-      "commitSha": "a9f09e8"
     },
     {
       "id": "gh-valorant-d64c3a8",
@@ -1362,16 +1322,6 @@
       "commitSha": "5fc5a54"
     },
     {
-      "id": "gh-qr-9455fd1",
-      "title": "Nuevo Discord de LosPerris",
-      "description": "Actualiza el invite de la comunidad a https://discord.gg/PJbExZe7Tp.",
-      "tag": "Feature",
-      "api": "Códigos QR",
-      "date": "2026-07-17T22:46:05.000Z",
-      "dateString": "17 Julio 2026",
-      "commitSha": "9455fd1"
-    },
-    {
       "id": "gh-twitch-735511c",
       "title": "Nuevo Discord de LosPerris",
       "description": "Actualiza el invite de la comunidad a https://discord.gg/PJbExZe7Tp en panel, landing, legal y docs.",
@@ -1491,16 +1441,6 @@
       "commitSha": "9f80870"
     },
     {
-      "id": "gh-qr-e27dfd9",
-      "title": "Corregir vista previa del QR cuando el logo supera el tamaño máximo",
-      "description": "",
-      "tag": "Fix",
-      "api": "Códigos QR",
-      "date": "2026-07-04T23:50:53.000Z",
-      "dateString": "4 Julio 2026",
-      "commitSha": "e27dfd9"
-    },
-    {
       "id": "gh-valorant-d1db6a7",
       "title": "Añadir región BR al selector y mostrar 6 regiones",
       "description": "",
@@ -1516,15 +1456,6 @@
       "description": "La API de Valorant ya vive en vlr.losperris.dev, independiente del proxy. Rutas nuevas: / (landing), /docs y /api/rank|match|today|stats|summary|system/stats. La URL antigua /api/valorant ya no se usa.",
       "tag": "Infra",
       "api": "Valorant",
-      "date": "2026-07-03T00:00:00.000Z",
-      "dateString": "3 Julio 2026"
-    },
-    {
-      "id": "manual-qr-subdomain",
-      "title": "Generador QR en subdominio propio",
-      "description": "El generador de códigos QR ahora vive en qr.losperris.dev, independiente del proxy de losperris.dev. Nuevas rutas: / (generador), /docs y POST /api/generate. La URL antigua /api/qr ya no se usa.",
-      "tag": "Infra",
-      "api": "Códigos QR",
       "date": "2026-07-03T00:00:00.000Z",
       "dateString": "3 Julio 2026"
     },

@@ -1,11 +1,6 @@
 import { z } from "zod";
 
-export const UPDATE_API_VALUES = [
-  "Twitch",
-  "Valorant",
-  "Códigos QR",
-  "General",
-] as const;
+export const UPDATE_API_VALUES = ["Twitch", "Valorant", "General"] as const;
 
 export const updateEntrySchema = z.object({
   id: z.string().min(1).max(120),
