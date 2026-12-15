@@ -1,6 +1,26 @@
 {
-  "syncedAt": "2026-12-14T03:39:06.395Z",
+  "syncedAt": "2026-12-15T09:56:51.695Z",
   "entries": [
+    {
+      "id": "gh-twitch-d9bb28a",
+      "title": "El aviso de regenerar la API key se oculta un mes",
+      "description": "Entendido guarda la fecha. El aviso no vuelve al recargar y reaparece a los 30 días si la key sigue sin regenerarse.",
+      "tag": "Infra",
+      "api": "Twitch",
+      "date": "2026-12-14T20:57:35.000Z",
+      "dateString": "14 Diciembre 2026",
+      "commitSha": "d9bb28a"
+    },
+    {
+      "id": "gh-twitch-68446dc",
+      "title": "Alertas de follow, sub y raid, y contador en el panel",
+      "description": "El marco del overlay se puede ajustar en Follows, Subs, Raids y Bits. El contador abre en /dashboard/extendable. Los emotes del chat se recuerdan una semana y el tour termina en la URL de OBS.",
+      "tag": "Infra",
+      "api": "Twitch",
+      "date": "2026-12-14T20:56:33.000Z",
+      "dateString": "14 Diciembre 2026",
+      "commitSha": "68446dc"
+    },
     {
       "id": "gh-twitch-c95cdf4",
       "title": "Shoutout: portada de categoría del clip en el overlay",
@@ -1517,6 +1537,6 @@
   "syncHealth": {
     "consecutiveNoPublish": 0,
     "lastFetched": 14,
-    "lastPublished": 7
+    "lastPublished": 6
   }
 }
