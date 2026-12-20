@@ -2,6 +2,13 @@
 import { apis } from "../../data/apis";
 import SectionHeader from "../ui/SectionHeader.astro";
 import ApiCard from "./ApiCard.astro";
+
+const gridClass =
+  apis.length <= 1
+    ? "grid grid-cols-1 max-w-xl mx-auto gap-5"
+    : apis.length === 2
+      ? "grid grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto gap-5"
+      : "grid grid-cols-1 md:grid-cols-3 gap-5";
 ---
 
 <section id="apis" class="py-28 relative scroll-mt-20" data-reveal>
@@ -13,7 +20,7 @@ import ApiCard from "./ApiCard.astro";
       align="split"
     />
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class={gridClass}>
       {apis.map((api) => <ApiCard api={api} />)}
     </div>
   </div>

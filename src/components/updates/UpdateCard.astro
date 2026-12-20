@@ -1,7 +1,9 @@
 ---
 import { socialIcons } from "../../data/icons";
+import { siteUrl } from "../../data/community";
 
 interface Props {
+  id: string;
   title: string;
   dateString: string;
   tag: string;
@@ -14,6 +16,7 @@ interface Props {
 }
 
 const {
+  id,
   title,
   dateString,
   tag,
@@ -24,6 +27,11 @@ const {
   commitSha,
   class: className,
 } = Astro.props;
+
+const shareParams = new URLSearchParams();
+shareParams.set("api", api.toLowerCase());
+if (tag) shareParams.set("tipo", tag);
+const shareUrl = `${siteUrl}/actualizaciones?${shareParams.toString()}#${id}`;
 
 const projectUrls: Record<string, string> = {
   Valorant: "https://vlr.losperris.dev/",
@@ -47,8 +55,10 @@ const iconHtml = apiStyle[api] || `<i class="fas fa-circle text-[10px]"></i>`;
 ---
 
 <article
+  id={id}
   class={`update-card flex flex-col p-6 md:p-8 bg-[#090a0b] border border-zinc-800/80 rounded-[1.25rem] mb-6 ${className || ""}`}
   data-api={api}
+  data-tag={tag}
   data-date={dateMs}
   data-status={variant}
 >
@@ -119,7 +129,7 @@ const iconHtml = apiStyle[api] || `<i class="fas fa-circle text-[10px]"></i>`;
 
     <button
       class="copy-link-btn flex items-center gap-2.5 text-[13px] text-zinc-500 hover:text-white transition-colors font-medium ml-auto"
-      data-url={`https://losperris.dev/actualizaciones#${commitSha || ""}`}
+      data-url={shareUrl}
     >
       <i class="fas fa-link text-zinc-600 text-[11px]"></i>
       Copiar enlace
@@ -141,6 +151,11 @@ const iconHtml = apiStyle[api] || `<i class="fas fa-circle text-[10px]"></i>`;
       transform 0.4s ease,
       background-color 0.5s ease,
       border-color 0.5s ease;
+  }
+
+  .update-card.is-target {
+    border-color: rgba(249, 115, 22, 0.55);
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.25);
   }
 
   .update-card.hidden-card {

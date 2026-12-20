@@ -135,6 +135,7 @@ const tags = [...new Set(publishedSorted.map((u) => u.data.tag))];
                 <div class="flex flex-col" id="planned-list">
                   {plannedSorted.map((update) => (
                     <UpdateCard
+                      id={update.id}
                       title={update.data.title}
                       dateString={update.data.dateString}
                       tag={update.data.tag}
@@ -158,6 +159,7 @@ const tags = [...new Set(publishedSorted.map((u) => u.data.tag))];
               {
                 publishedSorted.map((update, index) => (
                   <UpdateCard
+                    id={update.id}
                     title={update.data.title}
                     dateString={update.data.dateString}
                     tag={update.data.tag}
@@ -215,11 +217,11 @@ const tags = [...new Set(publishedSorted.map((u) => u.data.tag))];
 </Layout>
 
 <script>
+  import { scrollPageTo } from "../scripts/lenis";
+
   function setupFilters() {
     const apiButtons = document.querySelectorAll(".filter-btn-api");
-    const tagFilter = document.getElementById(
-      "tag-filter",
-    ) as HTMLSelectElement;
+    const tagFilter = document.getElementById("tag-filter");
     const updatesList = document.getElementById("updates-list");
     const plannedList = document.getElementById("planned-list");
     const noResults = document.getElementById("no-results");
@@ -228,6 +230,9 @@ const tags = [...new Set(publishedSorted.map((u) => u.data.tag))];
     const publishedSection = document.getElementById("published-section");
 
     if (!updatesList || !tagFilter) return;
+    const tagDropdown = tagFilter;
+    if (updatesList.dataset.filtersReady === "1") return;
+    updatesList.dataset.filtersReady = "1";
 
     let apiFilter = "all";
     let tagFilterValue = "all";
@@ -242,6 +247,48 @@ const tags = [...new Set(publishedSorted.map((u) => u.data.tag))];
     let textSearchFilter = (urlParams.get("q") || "").toLowerCase();
     if (searchInput && textSearchFilter) searchInput.value = textSearchFilter;
     if (textSearchFilter) itemsToShow = 50;
+
+    const apiParam = (urlParams.get("api") || "").toLowerCase();
+    if (apiParam) {
+      for (const btn of apiButtons) {
+        const value = btn.getAttribute("data-filter-api") || "";
+        if (value.toLowerCase() === apiParam) {
+          apiFilter = value;
+          break;
+        }
+      }
+    }
+
+    function setTagDropdown(value: string) {
+      const item = tagDropdown.querySelector(
+        `.dropdown-item[data-value="${CSS.escape(value)}"]`,
+      );
+      if (!(item instanceof HTMLElement)) return false;
+      tagDropdown.setAttribute("data-value", value);
+      const selected = tagDropdown.querySelector(".dropdown-selected-text");
+      if (selected) selected.innerHTML = item.innerHTML;
+      tagDropdown.querySelectorAll(".dropdown-item").forEach((entry) => {
+        entry.setAttribute("aria-selected", entry === item ? "true" : "false");
+      });
+      return true;
+    }
+
+    const tipoParam = urlParams.get("tipo");
+    if (tipoParam && setTagDropdown(tipoParam)) tagFilterValue = tipoParam;
+
+    function syncUrl(clearHash = false) {
+      const url = new URL(window.location.href);
+      if (apiFilter === "all") url.searchParams.delete("api");
+      else url.searchParams.set("api", apiFilter.toLowerCase());
+      if (tagFilterValue === "all") url.searchParams.delete("tipo");
+      else url.searchParams.set("tipo", tagFilterValue);
+      if (!textSearchFilter) url.searchParams.delete("q");
+      else url.searchParams.set("q", textSearchFilter);
+      if (clearHash) url.hash = "";
+      const next = `${url.pathname}${url.search}${url.hash}`;
+      const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (next !== current) history.replaceState({}, "", next);
+    }
 
     function updateVisibility() {
       if (!updatesList) return;
@@ -258,13 +305,12 @@ const tags = [...new Set(publishedSorted.map((u) => u.data.tag))];
         if (!(card instanceof HTMLElement)) return;
 
         const cardApi = card.getAttribute("data-api");
+        const cardTag = card.getAttribute("data-tag");
         const isPlanned = card.getAttribute("data-status") === "planned";
 
         const apiMatch = apiFilter === "all" || cardApi === apiFilter;
         const textContent = card.textContent?.toLowerCase() || "";
-        const tagMatch =
-          tagFilterValue === "all" ||
-          textContent.includes(tagFilterValue.toLowerCase());
+        const tagMatch = tagFilterValue === "all" || cardTag === tagFilterValue;
         const searchMatch =
           !textSearchFilter || textContent.includes(textSearchFilter);
 
@@ -317,12 +363,40 @@ const tags = [...new Set(publishedSorted.map((u) => u.data.tag))];
       });
     }
 
+    function focusHashedUpdate() {
+      const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      if (!hash) return;
+      const card = document.getElementById(hash);
+      if (
+        !(card instanceof HTMLElement) ||
+        !card.classList.contains("update-card")
+      )
+        return;
+
+      const cardApi = card.getAttribute("data-api");
+      const cardTag = card.getAttribute("data-tag");
+      if (apiFilter === "all" && cardApi) apiFilter = cardApi;
+      if (tagFilterValue === "all" && cardTag && setTagDropdown(cardTag)) {
+        tagFilterValue = cardTag;
+      }
+      itemsToShow = 999;
+      document
+        .querySelectorAll(".update-card.is-target")
+        .forEach((el) => el.classList.remove("is-target"));
+      card.classList.add("is-target");
+      updateApiButtons();
+      updateVisibility();
+      syncUrl();
+      window.setTimeout(() => scrollPageTo(card), 80);
+    }
+
     apiButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         apiFilter = btn.getAttribute("data-filter-api") || "all";
         itemsToShow = itemsPerPage;
         updateApiButtons();
         updateVisibility();
+        syncUrl(true);
       });
     });
 
@@ -331,6 +405,7 @@ const tags = [...new Set(publishedSorted.map((u) => u.data.tag))];
       tagFilterValue = customEvent.detail ? customEvent.detail.value : "all";
       itemsToShow = itemsPerPage;
       updateVisibility();
+      syncUrl(true);
     });
 
     if (resetBtn) {
@@ -340,17 +415,10 @@ const tags = [...new Set(publishedSorted.map((u) => u.data.tag))];
         textSearchFilter = "";
         itemsToShow = itemsPerPage;
         if (searchInput) searchInput.value = "";
-
-        const url = new URL(window.location.href);
-        url.searchParams.delete("q");
-        window.history.replaceState({}, "", url);
-
-        const defaultOption = tagFilter.querySelector(
-          '.dropdown-item[data-value="all"]',
-        ) as HTMLElement;
-        if (defaultOption) defaultOption.click();
+        setTagDropdown("all");
         updateApiButtons();
         updateVisibility();
+        syncUrl(true);
       });
     }
 
@@ -366,8 +434,13 @@ const tags = [...new Set(publishedSorted.map((u) => u.data.tag))];
         textSearchFilter = searchInput.value.trim().toLowerCase();
         itemsToShow = textSearchFilter ? 999 : itemsPerPage;
         updateVisibility();
+        syncUrl(true);
       });
     }
+
+    updateApiButtons();
+    updateVisibility();
+    focusHashedUpdate();
   }
 
   setupFilters();
